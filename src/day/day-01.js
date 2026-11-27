@@ -142,4 +142,38 @@ search1();
 search2();
 search1();
 search2();
-//The out put is. : 1 2 1 3 2
+//The out put is. : 1 2 1 3 2\
+
+//Coding Exercise 
+
+function makeCounter(){
+  let count = 0 ;
+  return function(){
+    count++; 
+    return count;
+  }
+}
+
+const a = makeCounter();
+const b = makeCounter();
+console.log(a() , a() ,b());
+//The output is clear the closure created the lexical scopt for eah variable 
+//the out put will be 1 2 1
+
+
+function once(fn) {
+ let hasBeenCalled = false;
+ let result = true;
+ return function(...args) {
+   if (!hasBeenCalled) {
+     result = fn(...args);
+     hasBeenCalled = true;
+   }
+   return result;
+ };
+}
+
+const init = once(() => { console.log("initialising..."); return 42; });
+console.log(init()); // logs "initialising..." then 42
+console.log(init()); // just 42 // two sepraet insitzializations , two sepraet arguments
+
